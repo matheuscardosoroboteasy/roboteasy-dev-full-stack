@@ -1,77 +1,67 @@
-# **📌 Desafio Técnico – Desenvolvedor Full Stack**
-## **Objetivo**
-Criar um **chat em tempo real** com autenticação de usuários, listagem de usuários disponíveis e trocas de mensagens.
-
-## 📌 Como Participar
-1. **Fork** este repositório para a sua conta do GitHub.
-2. Desenvolva a solução no seu fork.
-3. Após finalizar, **abra um Pull Request (PR)** para este repositório.
-4. Aguarde o feedback da equipe.
-
-## **🎯 Requisitos do Desafio**
-
-### **1️⃣ Backend**
-Criar uma **API REST + WebSockets** utilizando **C# (.NET)** ou **Java (Spring Boot)** com as seguintes funcionalidades:
-- **Autenticação e Registro de Usuários**  
-  - Criar um endpoint para **login** e outro para **cadastro de usuários**.  
-  - Utilizar **JWT** para autenticação.  
-- **Listagem de Usuários Online**  
-  - Criar um endpoint que retorna os usuários conectados.  
-- **Mensagens em Tempo Real**  
-  - Implementar **WebSockets** para o envio e recebimento de mensagens.  
-  - Criar um **histórico de mensagens** (armazenar em MongoDB ou outro banco de sua escolha).  
-
----
-
-### **2️⃣ Frontend**
-Criar uma **aplicação web** utilizando **Vue.js** com três telas:
-- **Tela de Login**
-  - Input de **usuário e senha**.
-  - Botão para **cadastrar-se**.
-- **Tela de Usuários Disponíveis**
-  - Listagem dos usuários conectados.
-  - Clique no usuário para iniciar um chat.
-- **Tela de Conversa**
-  - Exibir **histórico de mensagens**.
-  - Permitir envio de mensagens em tempo real via **WebSockets**.
-
----
-
-### **3️⃣ Docker**
-Criar um **Dockerfile e um docker-compose.yml** para subir a aplicação de forma rápida.
-
-- O **backend** deve rodar no **.NET Core** ou **Spring Boot**.
-- O **frontend** deve rodar no Vue.js
-- Banco de dados pode ser **MongoDB, PostgreSQL ou outro**.
-- Criar um **arquivo README.md** com instruções para rodar o projeto.
-
----
-
-## **🛠 Tecnologias Sugeridas**
-### **Backend**
-✅ **C# com .NET Core** (ou) **Java 17+ com Spring Boot**  
-✅ **Autenticação com JWT**  
-✅ **WebSockets para mensagens em tempo real**  
-✅ **Banco de dados** (MongoDB, PostgreSQL, ou outro de sua escolha)  
-✅ **Docker para containerização**
-
-### **Frontend**
-✅ **Vue.js**  
-✅ **Consumo de APIs via Axios ou Fetch**  
-✅ **Uso de WebSockets para chat em tempo real**  
-
----
-
-## **📌 O que será avaliado?**
-✔ **Código bem estruturado e organizado**  
-✔ **Boas práticas de desenvolvimento** (Clean Code, SOLID, etc.)  
-✔ **Segurança na autenticação e API**  
-✔ **Uso correto de WebSockets**  
-✔ **Uso eficiente do banco de dados**  
-✔ **Documentação clara para rodar a aplicação**  
-
-
----
-
-## ** ⏳ Prazo **
-- **5** dias.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Uso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        pre {
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Guia de Uso</h1>
+    <ol>
+        <li>Navegue pelo terminal do Docker até o diretório do projeto <code>roboteasy-dev-full-stack</code>.</li>
+        <li>Execute o comando:
+            <pre>docker-compose up -d</pre>
+        </li>
+        <li>Com o container rodando, abra a solução da API em:
+            <pre>./backend/ChatRoboteasy</pre>
+        </li>
+        <li>Execute a aplicação usando HTTP.</li>
+        <li>Com o Swagger aberto em:
+            <pre><a href="http://localhost:5042/swagger/index.html" target="_blank">http://localhost:5042/swagger/index.html</a></pre>
+            utilize a rota <code>/Usuario/registrar</code> para cadastrar dois usuários.
+        </li>
+        <li>Para testar o chat, abra 2 instâncias do frontend localizadas em:
+            <pre>./roboteasy-dev-full-stack/TesteChatRobotEasy/bin/Release/net8.0/TesteChatRobotEasy.exe</pre>
+        </li>
+        <li>Acesse o chat com o usuário e senha criados no passo 5.</li>
+        <li>Escolha o método de listar usuários online ou entrar no chat.</li>
+        <li>Ao entrar no chat, digite o nome do usuário que está logado na outra instância para iniciar a conversa.</li>
+        <li>Envie mensagens.</li>
+        <li>Para consultar o histórico no banco de dados PostgreSQL, acesse o pgAdmin:
+            <pre><a href="http://localhost:80/login" target="_blank">http://localhost/login</a></pre>
+        </li>
+        <li>Utilize as credenciais:
+            <ul>
+                <li><strong>Login:</strong> admin@example.com</li>
+                <li><strong>Senha:</strong> secretaryship</li>
+            </ul>
+        </li>
+        <li>Adicione um novo servidor:
+            <ul>
+                <li><strong>General tab:</strong> PostgreSQL</li>
+                <li><strong>Connection Host:</strong> postgres</li>
+                <li><strong>Usuário:</strong> admin</li>
+                <li><strong>Senha:</strong> secretaryship</li>
+            </ul>
+        </li>
+        <li>Após conectar, utilize a Query Tool no banco de dados <code>DesafioRoboteasy</code> e execute o seguinte comando SQL:
+            <pre>SELECT * FROM "Mensagens";</pre>
+        </li>
+    </ol>
+</body>
+</html>
