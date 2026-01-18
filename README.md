@@ -195,6 +195,17 @@ Para ver o chat funcionando em tempo real, recomendamos o seguinte teste:
 
 ## 📸 Demonstração Visual
 
+### Tela de Login
+<img width="451" height="481" alt="image" src="https://github.com/user-attachments/assets/9cb16909-b7d3-4f8a-8672-64602589c348" />
+
+### Tela de Cadastro de Usuários
+<img width="432" height="498" alt="image" src="https://github.com/user-attachments/assets/296cd0d8-d26d-4f11-932b-45ba84e046eb" />
+
+### Tela de Usuários Online
+<img width="472" height="641" alt="image" src="https://github.com/user-attachments/assets/f0075bfc-861b-44cd-a21f-f1c65611e72f" />
+
+### Chat aberto entre dois participantes
+<img width="1433" height="818" alt="image" src="https://github.com/user-attachments/assets/a786c12c-0ca7-4957-9815-dd1b3b10df77" />
 
 
 ---
