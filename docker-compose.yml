@@ -1,0 +1,77 @@
+services:
+  chat-db:
+    image: postgres:16-alpine
+    container_name: chat-db
+    ports:
+      - "5432:5432"
+    networks:
+      - chat-network
+    environment:
+      POSTGRES_DB: chat_db
+      POSTGRES_USER: chat_db_user
+      POSTGRES_PASSWORD: chat_db_password
+    volumes:
+      - chat-db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+    restart: unless-stopped
+
+  chat-backend:
+    build: 
+      context: ./chat-backend
+      dockerfile: Dockerfile
+    container_name: chat-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - chat-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://chat-db:5432/chat_db
+      - SPRING_DATASOURCE_USERNAME=chat_db_user
+      - SPRING_DATASOURCE_PASSWORD=chat_db_password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - JWT_SECRET=super_secret_key_change_this_in_production_12345
+    depends_on:
+      - chat-db
+    restart: unless-stopped
+
+  chat-frontend:
+    build: 
+      context: ./chat-frontend
+      dockerfile: Dockerfile
+    container_name: chat-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - chat-network
+    environment:
+      - BACKEND_HOST=chat-backend
+      - BACKEND_PORT=8080
+    depends_on:
+      - chat-backend
+    restart: unless-stopped
+  
+  pgadmin:
+    image: dpage/pgadmin4:9.11.0 
+    container_name: pgadmin_web
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: secretpassword
+    ports:
+      - "8181:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - chat-network
+    depends_on:
+      - chat-db 
+
+
+networks:
+  chat-network:
+    driver: bridge
+
+volumes:
+  chat-db_data:
+  pgadmin_data:
+
