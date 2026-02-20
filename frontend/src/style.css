@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Custom base styles */
+body {
+  @apply min-h-screen bg-gray-50 dark:bg-gray-900;
+}
+
+#app {
+  @apply min-h-screen;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+/* Webkit (Chrome, Edge, Safari) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(139, 92, 246);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(124, 58, 237);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(139, 92, 246) transparent;
+}
